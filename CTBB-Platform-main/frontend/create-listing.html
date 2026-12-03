@@ -14,15 +14,30 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
+      <!-- Keep the four everyday destinations together in a touch-scrollable
+           row, with the account control separated so it stays visible. -->
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html">Browse</a>
-        <a class="nav-link active" href="create-listing.html" aria-current="page">Sell</a>
-        <a class="nav-link" href="my-listings.html">My Listings</a>
-        <a class="nav-link" href="feedback.html">Feedback</a>
-        <a class="nav-link" href="login.html">Log In</a>
-        <a class="nav-link nav-register" href="register.html">Register</a>
-        <a class="nav-link" href="#" data-logout hidden>Log Out</a>
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">Browse</a>
+          <a class="nav-link active" href="create-listing.html" aria-current="page">Sell</a>
+          <a class="nav-link" href="my-listings.html">My Listings</a>
+          <a class="nav-link" href="feedback.html">Feedback</a>
+        </div>
+        <button class="nav-link nav-account-toggle" type="button" aria-expanded="false"
+                aria-controls="account-menu" data-account-toggle>
+          <span data-account-label>Log In / Register</span>
+          <span class="account-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </nav>
+      <!-- auth.js replaces the signed-out choices with the current user's name,
+           shows allowed account actions, and controls this accessible dropdown. -->
+      <div class="account-menu" id="account-menu" data-account-menu
+           role="group" aria-label="Account options" hidden>
+        <a class="account-menu-link" href="login.html" data-account-login>Log In</a>
+        <a class="account-menu-link" href="register.html" data-account-register>Register</a>
+        <a class="account-menu-link" href="admin.html" data-admin-link hidden>Admin Dashboard</a>
+        <button class="account-menu-link account-menu-button" type="button" data-logout hidden>Log Out</button>
+      </div>
     </div>
   </header>
 

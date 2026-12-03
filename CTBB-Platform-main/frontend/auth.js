@@ -219,24 +219,116 @@ async function logout() {
 }
 
 window.logout = logout;
-document.querySelectorAll("[data-logout]").forEach((logoutLink) => {
-  logoutLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    void logout();
-  });
-});
 
-// Show logout controls only after Supabase confirms that a session exists.
-const logoutLinks = document.querySelectorAll("[data-logout]");
-if (logoutLinks.length > 0 && window.supabaseClient) {
-  window.supabaseClient.auth.getSession().then(({ data, error }) => {
-    if (error) {
-      console.error("Unable to read the Supabase session:", error.message);
-      return;
+// Keep the mobile account control useful for both signed-out and signed-in
+// visitors. The menu starts closed in the HTML, and this one state helper keeps
+// its visual visibility and the button's accessibility state synchronized.
+const accountToggle = document.querySelector("[data-account-toggle]");
+const accountMenu = document.querySelector("[data-account-menu]");
+const accountLabel = document.querySelector("[data-account-label]");
+
+function setAccountMenuOpen(isOpen) {
+  if (!accountToggle || !accountMenu) {
+    return;
+  }
+
+  accountMenu.hidden = !isOpen;
+  accountToggle.setAttribute("aria-expanded", String(isOpen));
+}
+
+if (accountToggle && accountMenu) {
+  accountToggle.addEventListener("click", () => {
+    setAccountMenuOpen(accountMenu.hidden);
+  });
+
+  // Close the dropdown after an outside click without interfering with clicks
+  // on the toggle or on account actions inside the dropdown itself.
+  document.addEventListener("click", (event) => {
+    if (!accountMenu.contains(event.target) && !accountToggle.contains(event.target)) {
+      setAccountMenuOpen(false);
     }
-
-    logoutLinks.forEach((logoutLink) => {
-      logoutLink.hidden = !data.session;
-    });
   });
+
+  // Escape provides a keyboard alternative to clicking outside the popup and
+  // returns focus to the control that opened it.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !accountMenu.hidden) {
+      setAccountMenuOpen(false);
+      accountToggle.focus();
+    }
+  });
+
+  const logoutButton = accountMenu.querySelector("[data-logout]");
+  if (logoutButton) {
+    logoutButton.addEventListener("click", () => {
+      setAccountMenuOpen(false);
+      void logout();
+    });
+  }
+
+  const loginLink = accountMenu.querySelector("[data-account-login]");
+  const registerLink = accountMenu.querySelector("[data-account-register]");
+  const adminLink = accountMenu.querySelector("[data-admin-link]");
+
+  // Supabase supplies the current session and metadata. The admin email check
+  // only decides whether to display a convenient dashboard link; admin.js and
+  // Supabase Row Level Security must still enforce authorization.
+  if (window.supabaseClient) {
+    window.supabaseClient.auth.getSession()
+      .then(({ data, error }) => {
+        if (error) {
+          console.error("Unable to read the Supabase session:", error.message);
+          return;
+        }
+
+        const user = data.session ? data.session.user : null;
+        if (!user) {
+          if (accountLabel) {
+            accountLabel.textContent = "Log In / Register";
+          }
+          if (loginLink) {
+            loginLink.hidden = false;
+          }
+          if (registerLink) {
+            registerLink.hidden = false;
+          }
+          if (adminLink) {
+            adminLink.hidden = true;
+          }
+          if (logoutButton) {
+            logoutButton.hidden = true;
+          }
+          return;
+        }
+
+        const metadataName = user.user_metadata
+          && typeof user.user_metadata.full_name === "string"
+          ? user.user_metadata.full_name.trim()
+          : "";
+        const emailName = typeof user.email === "string"
+          ? user.email.split("@")[0]
+          : "";
+
+        if (accountLabel) {
+          accountLabel.textContent = metadataName || emailName || "My Account";
+        }
+        if (loginLink) {
+          loginLink.hidden = true;
+        }
+        if (registerLink) {
+          registerLink.hidden = true;
+        }
+        if (adminLink) {
+          adminLink.hidden = (user.email || "").toLowerCase() !== "admin@gmail.com";
+        }
+        if (logoutButton) {
+          logoutButton.hidden = false;
+        }
+      })
+      .catch((error) => {
+        console.error("Unable to read the Supabase session:", error);
+      });
+  } else {
+    console.error("Supabase client is unavailable; account navigation could not be initialized.");
+  }
 }
