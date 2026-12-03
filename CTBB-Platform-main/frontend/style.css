@@ -684,95 +684,116 @@ p {
   }
 }
 
-/* Tablet and mobile layout: center the brand above deliberate, evenly sized
-   navigation rows. The flexible link basis keeps each row centered rather than
-   leaving a final Register link hanging at the edge. */
+/* Mobile app-style layout: place the brand on its own centered line, then keep
+   every navigation item in one generous horizontal rail. Safe centering centers
+   the rail when all links fit and falls back to a reachable left edge when the
+   user needs to swipe through links on a narrow phone. */
 @media (max-width: 768px) {
   .page-container,
   .header-inner {
-    width: calc(100% - 40px);
+    width: calc(100% - 32px);
   }
 
   .header-inner {
     min-height: 0;
-    padding-block: 18px 16px;
+    padding-block: 24px 18px;
     align-items: center;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
   }
 
   .main-nav {
     width: 100%;
-    justify-content: center;
-    align-items: stretch;
-    gap: 8px;
+    min-width: 0;
+    padding: 2px 2px 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    justify-content: safe center;
+    gap: clamp(12px, 3vw, 24px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .main-nav::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
   }
 
   .nav-link {
-    min-width: 0;
-    min-height: 44px;
-    max-width: 180px;
-    padding: 9px 10px;
+    min-height: 48px;
+    padding: 12px 14px;
     display: flex;
-    flex: 1 1 80px;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    font-size: 0.88rem;
+    font-size: 1rem;
     line-height: 1.2;
     text-align: center;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
   }
 
-  /* Extra horizontal and vertical breathing room gives the hero copy space
-     while the smaller fluid heading wraps naturally instead of overflowing. */
+  /* Add the larger top and side insets used by a touch-first hero. A fluid,
+     heavier heading remains prominent while wrapping safely on the smallest
+     screen instead of being forced into unreadably small one-line text. */
   .hero-inner {
-    padding: 40px 20px 48px;
+    padding: 48px 20px 56px;
   }
 
   .hero h1 {
     max-width: 100%;
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
-    letter-spacing: -0.035em;
+    font-size: clamp(2.15rem, 7vw, 3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
   }
 
-  /* Keep the type filters on one horizontal track. Touch scrolling reveals
-     every filter without forcing a second row or widening the whole page. */
+  /* Keep all four listing filters on one spacious track. Horizontal touch
+     scrolling is confined to this control, so buttons stay readable without
+     wrapping or introducing page-level horizontal overflow. */
   .filter-group {
     width: 100%;
     flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 4px 2px 9px;
+    justify-content: safe center;
+    gap: 12px;
+    padding: 4px 2px 10px;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
   }
 
   .filter-button {
-    min-width: 64px;
+    min-width: 72px;
+    min-height: 44px;
     flex: 0 0 auto;
+    padding-inline: 16px;
+    font-size: 0.95rem;
     white-space: nowrap;
   }
 
-  /* Stack the section title and its scrolling filter rail so each can use the
-     full content width with a consistent, comfortable separation. */
+  /* Keep the heading and horizontally scrollable filter rail separated and
+     aligned to the content edge, matching the vertical mobile reading flow. */
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
 
-  /* Increase card padding to create generous touch-friendly space while
-     retaining the existing responsive grid and safe text wrapping. */
+  /* Let every card occupy its grid track and increase inner padding so the
+     mobile listing surface feels deliberate, readable, and easy to tap. */
   .book-card {
-    padding: 24px;
+    width: 100%;
+    padding: 26px;
   }
 
-  /* Reduce page and form spacing on compact screens without shrinking controls
-     below comfortable touch sizes or letting fields exceed their columns. */
+  /* Balance the gaps before and after the main content so short pages do not
+     leave a large blank block before the footer. */
   .listings-section {
-    padding-block: 40px 48px;
+    padding-block: 36px 32px;
   }
 
   .form-page,
@@ -811,8 +832,8 @@ p {
   }
 }
 
-/* Phone refinements: keep the brand centered, preserve the tidy navigation
-   rows and horizontal filter rail, and balance card/hero padding down to 320px. */
+/* Small-phone refinements preserve the single-row scroll rails and full-width
+   card treatment while trimming section gaps for compact 320px-wide screens. */
 @media (max-width: 560px) {
   .page-container,
   .header-inner {
@@ -820,17 +841,17 @@ p {
   }
 
   .header-inner {
-    padding-block: 16px 14px;
-    gap: 10px;
+    padding-block: 22px 16px;
+    gap: 14px;
   }
 
   .hero-inner {
-    padding-block: 44px 48px;
+    padding-block: 44px 52px;
   }
 
   .hero h1 {
     max-width: 100%;
-    font-size: clamp(1.9rem, 8vw, 2.35rem);
+    font-size: clamp(2.15rem, 9vw, 2.7rem);
   }
 
   .hero-copy {
@@ -839,7 +860,7 @@ p {
   }
 
   .listings-section {
-    padding-block: 32px 40px;
+    padding-block: 30px 28px;
   }
 
   .section-heading {
@@ -853,8 +874,9 @@ p {
   }
 
   .filter-button {
-    flex: 1 1 auto;
-    padding-inline: 12px;
+    min-width: 76px;
+    flex: 0 0 auto;
+    padding-inline: 16px;
   }
 
   .book-grid {
@@ -864,7 +886,7 @@ p {
 
   .book-card {
     min-height: 0;
-    padding: 22px;
+    padding: 24px;
   }
 
   .form-page {
