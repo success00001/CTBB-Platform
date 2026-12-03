@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Set the page metadata and load CTBB's shared stylesheet so the
+       administrative feedback table uses the same responsive visual design. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E4B3A">
+  <meta name="description" content="Review submitted CTBB feedback.">
+  <title>Admin Dashboard | CTBB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Hide administrative content until admin.js confirms the expected
+     authenticated email address. Database policies must enforce access too. -->
+<body hidden>
+  <!-- Keep the standard CTBB navigation and provide a clear link back to
+       Feedback and the public Browse page. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link" href="create-listing.html">Sell</a>
+        <a class="nav-link" href="my-listings.html">My Listings</a>
+        <a class="nav-link" href="feedback.html">Feedback</a>
+        <a class="nav-link" href="login.html">Log In</a>
+        <a class="nav-link nav-register" href="register.html">Register</a>
+        <a class="nav-link" href="#" data-logout hidden>Log Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin.js fills this table only after the signed-in user passes its
+       administrator email check and the feedback query succeeds. -->
+  <main class="page-container listings-section admin-page" aria-labelledby="admin-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-dark">Administration</p>
+        <h1 id="admin-heading">Feedback Dashboard</h1>
+      </div>
+    </div>
+    <p class="empty-state" id="admin-status" role="status" aria-live="polite">Checking administrator access...</p>
+    <p class="empty-state" id="admin-empty" hidden>No feedback has been submitted yet.</p>
+
+    <!-- A semantic table keeps submitter, feedback text, and destructive action
+         aligned for assistive technology and horizontally scrollable screens. -->
+    <div class="feedback-table-wrap" id="feedback-table-wrap" hidden>
+      <table class="feedback-table">
+        <thead>
+          <tr>
+            <th scope="col">Submitted</th>
+            <th scope="col">User ID</th>
+            <th scope="col">Message</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="feedback-table-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Reuse the shared footer and keep the footer hidden until the page's
+       administrator check reveals the protected document body. -->
+  <footer class="site-footer">
+    <div class="page-container footer-inner">
+      <a class="brand footer-brand" href="index.html">CTBB</a>
+      <p>Textbooks find their next student here.</p>
+    </div>
+  </footer>
+
+  <!-- Initialize Supabase before shared authentication controls and the
+       admin-only feedback reader/deleter are started. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

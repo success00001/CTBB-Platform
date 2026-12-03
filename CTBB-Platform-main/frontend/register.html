@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E4B3A">
+  <meta name="description" content="Create a CTBB account to connect with students on your campus.">
+  <title>Register | CTBB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link" href="create-listing.html">Sell</a>
+        <a class="nav-link" href="feedback.html">Feedback</a>
+        <a class="nav-link" href="login.html">Log In</a>
+        <a class="nav-link nav-register active" href="register.html" aria-current="page">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container auth-page">
+    <!-- Registration Form -->
+    <section class="auth-card" aria-labelledby="register-heading">
+      <p class="eyebrow eyebrow-dark">Join your campus community</p>
+      <h1 id="register-heading">Create your account</h1>
+      <p class="auth-description">Register to publish and manage textbook listings.</p>
+
+      <form class="auth-form" id="register-form" novalidate>
+        <div class="form-field">
+          <label for="register-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="register-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="register-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="register-password">Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <!-- This wrapper places an accessible visibility button over the
+               right side of the password input without covering its text. -->
+          <div class="password-input">
+            <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="register-password" aria-label="Show password" aria-pressed="false">
+              <span aria-hidden="true">&#128065;</span>
+            </button>
+          </div>
+          <span class="field-note">Use at least 8 characters.</span>
+        </div>
+        <div class="form-field">
+          <label for="confirm-password">Confirm password <span class="required-mark" aria-hidden="true">*</span></label>
+          <!-- Give password confirmation its own independent visibility state. -->
+          <div class="password-input">
+            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" required minlength="8">
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="confirm-password" aria-label="Show confirm password" aria-pressed="false">
+              <span aria-hidden="true">&#128065;</span>
+            </button>
+          </div>
+        </div>
+        <button class="button button-primary auth-submit" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already registered? <a href="login.html">Log in</a></p>
+      <p class="auth-demo-note">Your account is securely managed by Supabase.</p>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="page-container footer-inner">
+      <a class="brand footer-brand" href="index.html">CTBB</a>
+      <p>Textbooks find their next student here.</p>
+    </div>
+  </footer>
+  <!-- Load Supabase first, then initialize the client before auth.js uses it. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

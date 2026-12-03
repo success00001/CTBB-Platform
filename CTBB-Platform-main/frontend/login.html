@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E4B3A">
+  <meta name="description" content="Log in to your CTBB account.">
+  <title>Log In | CTBB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link" href="create-listing.html">Sell</a>
+        <a class="nav-link" href="feedback.html">Feedback</a>
+        <a class="nav-link active" href="login.html" aria-current="page">Log In</a>
+        <a class="nav-link nav-register" href="register.html">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container auth-page">
+    <!-- Login Form -->
+    <section class="auth-card" aria-labelledby="login-heading">
+      <p class="eyebrow eyebrow-dark">Welcome back</p>
+      <h1 id="login-heading">Log in to CTBB</h1>
+      <p class="auth-description">Sign in to publish and manage textbook listings.</p>
+      <p class="auth-message" id="login-message" role="alert" hidden></p>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password <span class="required-mark" aria-hidden="true">*</span></label>
+          <!-- Keep the password visibility control inside the input wrapper so
+               users can reveal their password without changing the form flow. -->
+          <div class="password-input">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8">
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="login-password" aria-label="Show password" aria-pressed="false">
+              <span aria-hidden="true">&#128065;</span>
+            </button>
+          </div>
+          <!-- Offer password recovery immediately below the password field so
+               a student who cannot sign in can request a reset email. -->
+          <a class="forgot-password-link" href="forgot-password.html">Forgot password?</a>
+        </div>
+        <button class="button button-primary auth-submit" type="submit">Log In</button>
+      </form>
+
+      <p class="auth-switch">New to CTBB? <a href="register.html">Create an account</a></p>
+      <p class="auth-demo-note">Use the email address and password associated with your account.</p>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="page-container footer-inner">
+      <a class="brand footer-brand" href="index.html">CTBB</a>
+      <p>Textbooks find their next student here.</p>
+    </div>
+  </footer>
+  <!-- Load Supabase first, then initialize the client before auth.js uses it. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

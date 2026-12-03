@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E4B3A">
+  <meta name="description" content="Discover, buy, sell, and trade textbooks with students on your campus.">
+  <title>Browse Textbooks | CTBB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html" aria-current="page">Browse</a>
+        <a class="nav-link" href="create-listing.html">Sell</a>
+        <a class="nav-link" href="my-listings.html">My Listings</a>
+        <a class="nav-link" href="feedback.html">Feedback</a>
+        <a class="nav-link" href="login.html">Log In</a>
+        <a class="nav-link nav-register" href="register.html">Register</a>
+        <a class="nav-link" href="#" data-logout hidden>Log Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Browse Hero -->
+    <section class="hero">
+      <div class="page-container hero-inner">
+        <p class="eyebrow">Campus Textbook Bulletin Board</p>
+        <h1>Find your next textbook.</h1>
+        <p class="hero-copy">Browse books offered by students on your campus.</p>
+        <a class="button button-light" href="create-listing.html">Post a listing</a>
+      </div>
+    </section>
+
+    <!-- Listing Filters and Textbook Cards -->
+    <section class="page-container listings-section" aria-labelledby="listings-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">Student listings</p>
+          <h2 id="listings-heading">Browse textbooks</h2>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter listings by type">
+          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="sell" aria-pressed="false">Sell</button>
+          <button class="filter-button" type="button" data-filter="buy" aria-pressed="false">Buy</button>
+          <button class="filter-button" type="button" data-filter="trade" aria-pressed="false">Trade</button>
+        </div>
+      </div>
+
+      <!-- Supabase listing cards are inserted into this grid by browse.js
+           after the database query succeeds. -->
+      <div class="book-grid" id="book-grid"></div>
+      <p class="empty-state" id="listings-status" role="status" aria-live="polite">Loading listings...</p>
+      <p class="empty-state" id="empty-state" hidden>No listings match this filter yet.</p>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="page-container footer-inner">
+      <a class="brand footer-brand" href="index.html">CTBB</a>
+      <p>Textbooks find their next student here.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="browse.js"></script>
+</body>
+</html>

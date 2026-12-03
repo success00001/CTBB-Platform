@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Configure standard document metadata and load the same shared visual
+       system used by the Browse page. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E4B3A">
+  <meta name="description" content="View and manage your CTBB textbook listings.">
+  <title>My Listings | CTBB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Hide all page content until my-listings.js verifies an active Supabase
+     session, preventing a brief flash of the protected page while checking. -->
+<body hidden>
+  <!-- Keep the Browse page header consistent and mark this page as the active
+       navigation destination; logout remains session-controlled by auth.js. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link" href="create-listing.html">Sell</a>
+        <a class="nav-link active" href="my-listings.html" aria-current="page">My Listings</a>
+        <a class="nav-link" href="feedback.html">Feedback</a>
+        <a class="nav-link" href="login.html">Log In</a>
+        <a class="nav-link nav-register" href="register.html">Register</a>
+        <a class="nav-link" href="#" data-logout hidden>Log Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- The page script fills this section only with rows owned by the active
+       Supabase user and supplies clear loading, empty, and error states. -->
+  <main class="page-container listings-section" aria-labelledby="my-listings-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-dark">Your account</p>
+        <h1 id="my-listings-heading">My Listings</h1>
+      </div>
+    </div>
+    <p class="empty-state" id="my-listings-status" role="status" aria-live="polite">Loading your listings...</p>
+    <div class="book-grid" id="my-listings-grid"></div>
+    <p class="empty-state" id="my-listings-empty" hidden>You have not posted any textbook listings yet.</p>
+  </main>
+
+  <!-- Reuse the shared site footer from index.html for consistent navigation
+       and visual framing across the student pages. -->
+  <footer class="site-footer">
+    <div class="page-container footer-inner">
+      <a class="brand footer-brand" href="index.html">CTBB</a>
+      <p>Textbooks find their next student here.</p>
+    </div>
+  </footer>
+
+  <!-- Initialize Supabase before the shared auth and page-specific scripts.
+       auth.js handles the common logout controls; my-listings.js checks this
+       route's session and performs user-scoped reads and deletes. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="my-listings.js"></script>
+</body>
+</html>
