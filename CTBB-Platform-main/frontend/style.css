@@ -95,6 +95,7 @@ textarea {
 }
 
 .main-nav {
+  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -109,6 +110,14 @@ textarea {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.account-control {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .nav-link {
@@ -128,20 +137,29 @@ textarea {
   color: var(--white);
 }
 
-.nav-account-toggle {
+.account-menu-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
   flex: 0 0 auto;
-  gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
   background: transparent;
   color: var(--white);
   cursor: pointer;
-  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.account-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .account-toggle-icon {
-  width: 15px;
+  width: 18px;
   display: grid;
-  gap: 3px;
+  gap: 4px;
 }
 
 .account-toggle-icon span {
@@ -150,8 +168,8 @@ textarea {
   background: currentColor;
 }
 
-/* The dropdown is a sibling of the horizontally scrollable link rail so the
-   white account card is never clipped by that rail's overflow behavior. */
+/* Anchor the white account card to the hamburger's wrapper rather than the
+   scrollable navigation. This keeps the menu aligned below its trigger. */
 .account-menu {
   position: absolute;
   top: calc(100% + 6px);
@@ -171,6 +189,15 @@ textarea {
 
 .account-menu[hidden] {
   display: none;
+}
+
+.account-menu-name {
+  margin: 0;
+  padding: 10px 12px 8px;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .account-menu-link {
@@ -742,6 +769,12 @@ p {
     gap: 10px;
   }
 
+  .account-control {
+    position: absolute;
+    top: 14px;
+    right: 0;
+  }
+
   .main-nav {
     width: 100%;
     justify-content: flex-start;
@@ -763,9 +796,9 @@ p {
   }
 }
 
-/* Wireframe mobile header: anchor the taller header content at the left edge,
-   stack the CTBB brand above the navigation, and keep the four main routes in
-   a single swipeable rail beside a persistent account-menu toggle. */
+/* Mobile header layout: preserve a top row with the logo at the left and only
+   the hamburger icon at the right, then give the four primary links their own
+   full-width horizontal scroll rail underneath. */
 @media (max-width: 768px) {
   .page-container,
   .header-inner {
@@ -781,51 +814,63 @@ p {
     gap: 10px;
   }
 
+  /* Match the header's top inset so the icon-only account trigger sits beside
+     the brand without adding account text or squeezing the scrolling links. */
+  .account-control {
+    top: 24px;
+    right: 0;
+  }
+
+  .account-menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Keep the scroll container separate from the account control. This lets
+     long labels such as "My Listings" remain whole, while finger scrolling
+     reveals every destination without causing page-level horizontal overflow. */
   .main-nav {
     width: 100%;
     min-width: 0;
-    padding: 2px 0 8px;
-    align-items: center;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 8px;
+    padding: 0 0 4px;
+    display: block;
     overflow: visible;
   }
 
-  /* The account action occupies its own fixed-width position in the row;
-     only the four primary page links scroll, so the menu is always reachable. */
   .nav-links {
-    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
     flex-wrap: nowrap;
-    gap: 10px;
+    gap: 15px;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    white-space: nowrap;
   }
 
   .nav-links::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  .nav-links::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.45);
+    display: none;
   }
 
   .nav-link {
-    min-height: 48px;
-    padding: 12px 9px;
+    min-height: 44px;
+    padding: 10px 8px;
     flex: 0 0 auto;
-    font-size: 0.9rem;
+    font-size: 16px;
     line-height: 1.2;
     white-space: nowrap;
   }
 
-  .nav-account-toggle {
-    min-height: 48px;
-    padding-inline: 10px;
-    background: var(--green);
-    font-size: 0.9rem;
+  /* Give the hamburger a generous touch target without a surrounding text
+     pill or heavy border, keeping the visible top row limited to the icon. */
+  .account-menu-toggle {
+    background: transparent;
+  }
+
+  .account-menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.13);
   }
 
   /* Add the larger top and side insets used by a touch-first hero. A fluid,
@@ -941,6 +986,10 @@ p {
   .header-inner {
     padding-block: 22px 16px;
     gap: 10px;
+  }
+
+  .account-control {
+    top: 22px;
   }
 
   .hero-inner {

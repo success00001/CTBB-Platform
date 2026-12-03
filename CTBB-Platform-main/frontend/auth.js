@@ -223,28 +223,43 @@ window.logout = logout;
 // Keep the mobile account control useful for both signed-out and signed-in
 // visitors. The menu starts closed in the HTML, and this one state helper keeps
 // its visual visibility and the button's accessibility state synchronized.
-const accountToggle = document.querySelector("[data-account-toggle]");
+const accountToggles = document.querySelectorAll("[data-account-toggle]");
+const menuIconToggle = document.querySelector("[data-menu-icon-toggle]");
 const accountMenu = document.querySelector("[data-account-menu]");
-const accountLabel = document.querySelector("[data-account-label]");
+const accountName = document.querySelector("[data-account-name]");
 
 function setAccountMenuOpen(isOpen) {
-  if (!accountToggle || !accountMenu) {
+  if (accountToggles.length === 0 || !accountMenu) {
     return;
   }
 
   accountMenu.hidden = !isOpen;
-  accountToggle.setAttribute("aria-expanded", String(isOpen));
+  accountToggles.forEach((toggle) => {
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  if (menuIconToggle) {
+    menuIconToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close account menu" : "Open account menu"
+    );
+  }
 }
 
-if (accountToggle && accountMenu) {
-  accountToggle.addEventListener("click", () => {
-    setAccountMenuOpen(accountMenu.hidden);
+if (accountToggles.length > 0 && accountMenu) {
+  // Both the account name and the separate icon button intentionally control
+  // the same dropdown, so either touch target opens and closes it.
+  accountToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      setAccountMenuOpen(accountMenu.hidden);
+    });
   });
 
   // Close the dropdown after an outside click without interfering with clicks
-  // on the toggle or on account actions inside the dropdown itself.
+  // on either toggle or on account actions inside the dropdown itself.
   document.addEventListener("click", (event) => {
-    if (!accountMenu.contains(event.target) && !accountToggle.contains(event.target)) {
+    const clickedToggle = Array.from(accountToggles)
+      .some((toggle) => toggle.contains(event.target));
+    if (!accountMenu.contains(event.target) && !clickedToggle) {
       setAccountMenuOpen(false);
     }
   });
@@ -254,7 +269,7 @@ if (accountToggle && accountMenu) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !accountMenu.hidden) {
       setAccountMenuOpen(false);
-      accountToggle.focus();
+      accountToggles[0].focus();
     }
   });
 
@@ -268,6 +283,7 @@ if (accountToggle && accountMenu) {
 
   const loginLink = accountMenu.querySelector("[data-account-login]");
   const registerLink = accountMenu.querySelector("[data-account-register]");
+  const myListingsLink = accountMenu.querySelector("[data-account-my-listings]");
   const adminLink = accountMenu.querySelector("[data-admin-link]");
 
   // Supabase supplies the current session and metadata. The admin email check
@@ -283,14 +299,18 @@ if (accountToggle && accountMenu) {
 
         const user = data.session ? data.session.user : null;
         if (!user) {
-          if (accountLabel) {
-            accountLabel.textContent = "Log In / Register";
+          if (accountName) {
+            accountName.textContent = "";
+            accountName.hidden = true;
           }
           if (loginLink) {
             loginLink.hidden = false;
           }
           if (registerLink) {
             registerLink.hidden = false;
+          }
+          if (myListingsLink) {
+            myListingsLink.hidden = true;
           }
           if (adminLink) {
             adminLink.hidden = true;
@@ -309,14 +329,18 @@ if (accountToggle && accountMenu) {
           ? user.email.split("@")[0]
           : "";
 
-        if (accountLabel) {
-          accountLabel.textContent = metadataName || emailName || "My Account";
+        if (accountName) {
+          accountName.textContent = metadataName || emailName || "My Account";
+          accountName.hidden = false;
         }
         if (loginLink) {
           loginLink.hidden = true;
         }
         if (registerLink) {
           registerLink.hidden = true;
+        }
+        if (myListingsLink) {
+          myListingsLink.hidden = false;
         }
         if (adminLink) {
           adminLink.hidden = (user.email || "").toLowerCase() !== "admin@gmail.com";

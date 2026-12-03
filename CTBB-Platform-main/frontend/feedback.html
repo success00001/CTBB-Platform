@@ -18,8 +18,8 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="CTBB home">CTBB</a>
-      <!-- Keep the four everyday destinations together in a touch-scrollable
-           row, with the account control separated so it stays visible. -->
+      <!-- Keep only the four everyday destinations in this scrollable row;
+           the account control below has its own fixed place in the header. -->
       <nav class="main-nav" aria-label="Main navigation">
         <div class="nav-links">
           <a class="nav-link" href="index.html">Browse</a>
@@ -27,20 +27,27 @@
           <a class="nav-link" href="my-listings.html">My Listings</a>
           <a class="nav-link active" href="feedback.html" aria-current="page">Feedback</a>
         </div>
-        <button class="nav-link nav-account-toggle" type="button" aria-expanded="false"
-                aria-controls="account-menu" data-account-toggle>
-          <span data-account-label>Log In / Register</span>
+      </nav>
+      <!-- Keep the account menu trigger as an icon-only button at the header's
+           far right; the current user's name and account actions appear only
+           inside the dropdown after the visitor opens it. -->
+      <div class="account-control">
+        <button class="account-menu-toggle" type="button" aria-label="Open account menu"
+                aria-expanded="false" aria-controls="account-menu"
+                data-account-toggle data-menu-icon-toggle>
           <span class="account-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
-      </nav>
-      <!-- auth.js replaces the signed-out choices with the current user's name,
-           shows allowed account actions, and controls this accessible dropdown. -->
-      <div class="account-menu" id="account-menu" data-account-menu
-           role="group" aria-label="Account options" hidden>
-        <a class="account-menu-link" href="login.html" data-account-login>Log In</a>
-        <a class="account-menu-link" href="register.html" data-account-register>Register</a>
-        <a class="account-menu-link" href="admin.html" data-admin-link hidden>Admin Dashboard</a>
-        <button class="account-menu-link account-menu-button" type="button" data-logout hidden>Log Out</button>
+        <!-- Signed-out links and signed-in identity/actions are switched by
+             auth.js, so no account text is displayed beside the icon button. -->
+        <div class="account-menu" id="account-menu" data-account-menu
+             role="group" aria-label="Account options" hidden>
+          <p class="account-menu-name" data-account-name hidden></p>
+          <a class="account-menu-link" href="login.html" data-account-login hidden>Log In</a>
+          <a class="account-menu-link" href="register.html" data-account-register hidden>Register</a>
+          <a class="account-menu-link" href="my-listings.html" data-account-my-listings hidden>My Listings</a>
+          <a class="account-menu-link" href="admin.html" data-admin-link hidden>Admin Dashboard</a>
+          <button class="account-menu-link account-menu-button" type="button" data-logout hidden>Log Out</button>
+        </div>
       </div>
     </div>
   </header>
