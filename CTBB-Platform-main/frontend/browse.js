@@ -20,6 +20,7 @@ console.log("Supabase client:", window.supabaseClient);
   const bookGrid = document.querySelector("#book-grid");
   const statusMessage = document.querySelector("#listings-status");
   const emptyState = document.querySelector("#empty-state");
+  const searchInput = document.querySelector("#listing-search");
   const filterButtons = document.querySelectorAll(".filter-button");
 
   if (!bookGrid || !statusMessage || !emptyState) {
@@ -119,7 +120,20 @@ console.log("Supabase client:", window.supabaseClient);
   // Apply the active filter to the current database results and keep each
   // filter button's visual and accessible pressed state in sync.
   function renderListings() {
-    const cards = listings.map(createListingCard);
+    // Match the query against only the title and author, ignoring letter case
+    // and surrounding whitespace so partial searches feel natural.
+    const searchTerm = searchInput ? searchInput.value.trim().toLocaleLowerCase() : "";
+    const matchingListings = listings.filter((listing) => {
+      const title = typeof listing.title === "string" ? listing.title : "";
+      const author = typeof listing.author === "string" ? listing.author : "";
+      return !searchTerm
+        || title.toLocaleLowerCase().includes(searchTerm)
+        || author.toLocaleLowerCase().includes(searchTerm);
+    });
+
+    // Build cards from the search matches, then apply the selected listing
+    // type below so text search and the existing buttons work together.
+    const cards = matchingListings.map(createListingCard);
     bookGrid.replaceChildren(...cards);
 
     let visibleCount = 0;
@@ -133,6 +147,11 @@ console.log("Supabase client:", window.supabaseClient);
     });
 
     emptyState.hidden = !listingsLoaded || visibleCount > 0;
+  }
+
+  // Re-render as the visitor types so search results update immediately.
+  if (searchInput) {
+    searchInput.addEventListener("input", renderListings);
   }
 
   filterButtons.forEach((button) => {

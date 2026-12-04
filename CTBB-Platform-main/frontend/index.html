@@ -73,6 +73,14 @@
         </div>
       </div>
 
+      <!-- Search narrows the listing results by title or author as text is
+           entered, while the type buttons remain available as a second filter. -->
+      <div class="form-field listing-search">
+        <label for="listing-search">Search listings</label>
+        <input id="listing-search" type="search" placeholder="Search by title or author"
+               autocomplete="off">
+      </div>
+
       <!-- Supabase listing cards are inserted into this grid by browse.js
            after the database query succeeds. -->
       <div class="book-grid" id="book-grid"></div>

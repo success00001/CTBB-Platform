@@ -438,6 +438,17 @@ p {
   color: var(--white);
 }
 
+/* Keep the title-and-author search aligned with the listing controls without
+   forcing a wide input on large displays or narrow mobile viewports. */
+.listing-search {
+  max-width: 560px;
+  margin-bottom: 20px;
+}
+
+.listing-search input {
+  width: 100%;
+}
+
 .book-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
