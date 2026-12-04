@@ -1,5 +1,9 @@
 // Browse-page behavior is kept separate from the page markup so fetching,
 // rendering, and filtering Supabase listings remain easy to review.
+// Log the initialized shared client once at page startup to help diagnose
+// script-loading or initialization problems before the listings query runs.
+console.log("Supabase client:", window.supabaseClient);
+
 (function initializeListingBrowser() {
   const conditionLabels = new Map([
     ["like-new", "Like new"],
@@ -174,8 +178,12 @@
       renderListings();
       statusMessage.hidden = true;
     } catch (error) {
+      // Keep database and network details in the developer console, while
+      // showing visitors a concise recovery message in the page's live region.
+      console.error("Unable to load listings from Supabase:", error);
       bookGrid.replaceChildren();
-      statusMessage.textContent = `Unable to load listings: ${error.message}`;
+      statusMessage.textContent =
+        "We couldn't load listings right now. Please refresh the page to try again.";
       statusMessage.hidden = false;
     }
   }

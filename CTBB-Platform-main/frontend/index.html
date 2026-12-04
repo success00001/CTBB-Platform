@@ -89,6 +89,8 @@
     </div>
   </footer>
 
+  <!-- Load the Supabase SDK before its project initializer, then load page
+       behaviors only after the shared client is available. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
   <script src="auth.js"></script>
